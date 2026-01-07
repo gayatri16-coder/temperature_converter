@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter - Oasis Infobyte</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="icon-wrapper">
+                <div class="header-icon">🌡️</div>
+                <div class="icon-glow"></div>
+            </div>
+            <h1>Temperature Converter</h1>
+            <p class="subtitle">Instantly convert between Celsius, Fahrenheit, and Kelvin</p>
+            <div class="header-badges">
+                <span class="badge">✓ Fast</span>
+                <span class="badge">✓ Accurate</span>
+                <span class="badge">✓ Simple</span>
+            </div>
+        </header>
+
+        <!-- Converter Card -->
+        <div class="converter-card">
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="label-row">
+                    <label for="temperature">
+                        <span class="label-icon">📝</span>
+                        Enter Temperature Value
+                    </label>
+                    <span class="helper-text">Type any number</span>
+                </div>
+                <div class="input-wrapper">
+                    <input 
+                        type="number" 
+                        id="temperature" 
+                        placeholder="Enter temperature..."
+                        step="any"
+                        autocomplete="off"
+                    >
+                    <span class="input-icon">°</span>
+                </div>
+                <span class="error-message" id="error"></span>
+            </div>
+
+            <!-- Unit Selection -->
+            <div class="unit-selection">
+                <div class="label-row">
+                    <label>
+                        <span class="label-icon">🎯</span>
+                        Select Input Unit
+                    </label>
+                </div>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="celsius" name="unit" value="celsius" checked>
+                        <label for="celsius">
+                            <div class="radio-header">
+                                <span class="radio-icon">°C</span>
+                                <span class="check-mark">✓</span>
+                            </div>
+                            <span class="radio-text">Celsius</span>
+                            <span class="radio-desc">Water freezes at 0°</span>
+                        </label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="fahrenheit" name="unit" value="fahrenheit">
+                        <label for="fahrenheit">
+                            <div class="radio-header">
+                                <span class="radio-icon">°F</span>
+                                <span class="check-mark">✓</span>
+                            </div>
+                            <span class="radio-text">Fahrenheit</span>
+                            <span class="radio-desc">Water freezes at 32°</span>
+                        </label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="kelvin" name="unit" value="kelvin">
+                        <label for="kelvin">
+                            <div class="radio-header">
+                                <span class="radio-icon">K</span>
+                                <span class="check-mark">✓</span>
+                            </div>
+                            <span class="radio-text">Kelvin</span>
+                            <span class="radio-desc">Absolute scale</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Examples -->
+            <div class="quick-examples">
+                <span class="examples-label">Quick examples:</span>
+                <div class="example-chips">
+                    <button class="chip" data-value="0" data-unit="celsius">0°C</button>
+                    <button class="chip" data-value="100" data-unit="celsius">100°C</button>
+                    <button class="chip" data-value="32" data-unit="fahrenheit">32°F</button>
+                    <button class="chip" data-value="273.15" data-unit="kelvin">273.15K</button>
+                </div>
+            </div>
+
+            <!-- Convert Button -->
+            <button class="convert-btn" id="convertBtn">
+                <span>Convert Temperature</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M4 10H16M16 10L12 6M16 10L12 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+
+            <!-- Results Section -->
+            <div class="results-section" id="results">
+                <div class="results-header">
+                    <h3>✨ Converted Values</h3>
+                    <button class="copy-all-btn" id="copyAllBtn" title="Copy all results">
+                        <span>📋 Copy All</span>
+                    </button>
+                </div>
+                <div class="results-grid">
+                    <div class="result-card celsius-card">
+                        <div class="result-header">
+                            <div class="result-icon">°C</div>
+                            <button class="copy-btn" data-value="celsius" title="Copy this value">📋</button>
+                        </div>
+                        <div class="result-value" id="celsiusResult">--</div>
+                        <div class="result-label">Celsius</div>
+                        <div class="result-info" id="celsiusInfo"></div>
+                    </div>
+                    <div class="result-card fahrenheit-card">
+                        <div class="result-header">
+                            <div class="result-icon">°F</div>
+                            <button class="copy-btn" data-value="fahrenheit" title="Copy this value">📋</button>
+                        </div>
+                        <div class="result-value" id="fahrenheitResult">--</div>
+                        <div class="result-label">Fahrenheit</div>
+                        <div class="result-info" id="fahrenheitInfo"></div>
+                    </div>
+                    <div class="result-card kelvin-card">
+                        <div class="result-header">
+                            <div class="result-icon">K</div>
+                            <button class="copy-btn" data-value="kelvin" title="Copy this value">📋</button>
+                        </div>
+                        <div class="result-value" id="kelvinResult">--</div>
+                        <div class="result-label">Kelvin</div>
+                        <div class="result-info" id="kelvinInfo"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formula Info -->
+            <div class="formula-info" id="formulaInfo">
+                <h4>Conversion Formulas</h4>
+                <div class="formula-list">
+                    <div class="formula-item">
+                        <strong>Celsius to Fahrenheit:</strong> °F = (°C × 9/5) + 32
+                    </div>
+                    <div class="formula-item">
+                        <strong>Celsius to Kelvin:</strong> K = °C + 273.15
+                    </div>
+                    <div class="formula-item">
+                        <strong>Fahrenheit to Celsius:</strong> °C = (°F - 32) × 5/9
+                    </div>
+                    <div class="formula-item">
+                        <strong>Kelvin to Celsius:</strong> °C = K - 273.15
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reset Button -->
+            <button class="reset-btn" id="resetBtn">
+                <span>🔄</span>
+                Reset Converter
+            </button>
+
+            <!-- Keyboard Shortcuts -->
+            <div class="shortcuts-info">
+                <div class="shortcut-item">
+                    <kbd>Enter</kbd>
+                    <span>Convert</span>
+                </div>
+                <div class="shortcut-item">
+                    <kbd>Esc</kbd>
+                    <span>Reset</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>Crafted with <span class="heart"></span> by <span class="creator">Gayuuu Joshi</span></p>
+               
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
